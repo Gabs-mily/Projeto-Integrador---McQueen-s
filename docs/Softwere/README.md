@@ -37,7 +37,7 @@ const int ANGULO_MIN = 45;
 const int ANGULO_MAX = 135;
 
 
-const int PWM_MIN = 200;
+const int PWM_MIN = 150;
 const int PWM_MAX = 255;
 
 int VELOCIDADE = 0;
@@ -75,7 +75,6 @@ void frente() {
   ledcWrite(ENA, VELOCIDADE);
   ledcWrite(ENB, VELOCIDADE);
 }
-
 
 void re() {
 
@@ -136,13 +135,7 @@ void controlarVolante(float valor) {
 }
 
 
-void callback(
-  char* topic,
-  byte* payload,
-  unsigned int length
-) {
-
-
+void callback(char* topic,byte* payload,unsigned int length) {
   StaticJsonDocument<128> doc;
 
   DeserializationError erro =
@@ -153,17 +146,10 @@ void callback(
     return;
   }
 
-
   int id = doc["id"] | 0;
 
-  if (id != ID_EQUIPE) {
-    return;
-  }
-
-
   float novoVolante = doc["volante"] | 0.0;
-  float novoPedal = doc["pedal"] | 0.0;
-
+  float novoPedal = doc["acelerador"] | 0.0;
 
   volante = constrain(novoVolante, -1.0, 1.0);
   pedal = constrain(novoPedal, -1.0, 1.0);
@@ -248,17 +234,9 @@ void setup() {
 
   Serial.begin(115200);
 
-  // PINOS DOS MOTORES
-
-  pinMode(IN1, OUTPUT);
-  pinMode(IN2, OUTPUT);
-
   pinMode(IN3, OUTPUT);
   pinMode(IN4, OUTPUT);
 
-  // PWM DOS MOTORES
-
-  ledcAttach(ENA, 1000, 8);
   ledcAttach(ENB, 1000, 8);
 
   // SERVO
@@ -286,11 +264,8 @@ void setup() {
   ultimoComando = millis();
 
   Serial.println("CARRINHO PRONTO!");
-}
 
-// ======================================
-// LOOP
-// ======================================
+}
 
 void loop() {
 
