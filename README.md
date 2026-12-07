@@ -175,8 +175,11 @@ Registrar os testes relevantes do projeto. Para registros mais detalhados, utili
 | Data | Teste | Resultado | Próxima ação |
 
 | 16/09/2026 | Alimentação do ESP em bancada | funcionamento normal | Iniciar montagem mecânica |
+
 | 07/10/2026 | Interação da página de controle pra movimentação das rodas | roda direita não funciona em um dos dois sentidos | novos testes dos motores sem ponte H |
+
 | 21/10/2026 | Sincronia das rodas | rodas sincronizadas | Aumentar a potência dos motores |
+
 | 11/11/2026 | Teste de potência dos motores | motores mais velozes | configurar o código para o voltante |
 
 ---
