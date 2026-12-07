@@ -18,10 +18,6 @@ WiFiClient espClient;
 PubSubClient client(espClient);
 
 
-const int ENA = 33;
-const int IN1 = 25;
-const int IN2 = 27;
-
 const int IN3 = 32;
 const int IN4 = 12;
 const int ENB = 13;
