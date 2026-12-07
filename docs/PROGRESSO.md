@@ -391,13 +391,16 @@ Descrever qual subsistema ou conjunto de subsistemas será demonstrado na bancad
 - Realizar troca das baterias 
 
 ## Concluído
-- 
+- Melhorar o código para o funcionamento do carro
+- Produção de novo chassi
+- Organização dos componentes sobre a plaquinha (chassi)
+- Realizar troca das baterias 
 
 ## Não concluído 
 - 
 
 ## Problemas e impedimentos da semana
-- 
+- Carro dando tranco pois estava se conectando a rede Litec
 - 
 
 ## Decisão técnica da semana 
