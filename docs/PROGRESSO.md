@@ -400,20 +400,20 @@ Descrever qual subsistema ou conjunto de subsistemas será demonstrado na bancad
 - 
 
 ## Problemas e impedimentos da semana
-- Carro dando tranco pois estava se conectando a rede Litec
-- 
+- Carro dando tranco pois estava se conectando a rede Litec 
 
 ## Decisão técnica da semana 
-- 
+- Trocar as conexões de alguns jumpers
 
 
 ## Testes realizados
 
 | Teste  | Resultado |
-|  |  |
+| Trocar o ambiente onde o carrinho estava | Detectado que enquanto o carrinho estava próximo a rede Litec os 
+"trancos" começam instantâneamente |
 
 ## Próximas ações
-- 
+- Conectar ao volante
 
 
 Exibindo PROGRESSO_exemplo.md…
