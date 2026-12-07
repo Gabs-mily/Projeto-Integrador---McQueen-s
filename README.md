@@ -61,11 +61,11 @@ Celular embarcado --> transmissão de vídeo
 
 ### Subsistemas
 
-- **Mecânica:** descrever resumidamente.
-- **Eletrônica:** descrever resumidamente.
-- **Software:** descrever resumidamente.
-- **Comunicação:** descrever resumidamente.
-- **Alimentação:** descrever resumidamente.
+- **Mecânica:** composta por um chassi de acrílico, duas rodas motrizes e dois motores elétricos, responsáveis pela estrutura física e pela movimentação do protótipo.
+- **Eletrônica:** constituída por um ESP32, uma ponte H, um regulador de tensão, um protoboard e conexões por jumpers. Esse conjunto realiza o processamento dos sinais e o acionamento dos motores, permitindo controlar a direção e a velocidade do carrinho.
+- **Software:** desenvolvido na Arduino IDE, responsável pela programação do ESP32 e pela execução dos comandos de controle e movimentação do protótipo.
+- **Comunicação:** responsável pela transmissão dos comandos entre a interface de controle (volante) e o ESP32, permitindo o controle remoto do carrinho.
+- **Alimentação:** composta por um conjunto de pilhas responsáveis pelo fornecimento de energia elétrica ao sistema, com auxílio do regulador de tensão para adequar a alimentação dos componentes.
 
 ---
 
