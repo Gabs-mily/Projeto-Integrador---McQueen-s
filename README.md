@@ -77,10 +77,10 @@ Atualizar esta seção ao longo do projeto.
 
 - [X] Definição da arquitetura geral
 - [X] Projeto mecânico inicial
-- [ ] Diagrama elétrico inicial
+- [X] Diagrama elétrico inicial
 - [X] Comunicação com o sistema da organização
 - [x] Controle dos motores em bancada
-- [ ] Integração mecânica
+- [X] Integração mecânica
 - [X] Integração eletroeletrônica
 - [X] Teste do veículo em movimento
 - [ ] Integração da câmera
@@ -151,23 +151,18 @@ docs/
 - Porta: 5000
 - Formato: JSON em UTF-8
 - Frequência nominal: 60 Hz
+  
+- sequencia: 123,
+- volante: 0,
+- aceleracao: 0,
+- habilitado: true
 
-Formato esperado:
-
-```json
-{
-  "sequencia": 123,
-  "volante": 0,
-  "aceleracao": 0,
-  "habilitado": true
-}
-```
 
 ### Telemetria
 
 - Protocolo: MQTT 3.1.1 sobre TCP
 - Porta: 1883
-- Tópico previsto: `carrinhos/<equipe>/telemetria`
+- Tópico previsto: dados_volante
 
 Os campos definitivos de telemetria serão definidos pela equipe em conjunto com os professores.
 
