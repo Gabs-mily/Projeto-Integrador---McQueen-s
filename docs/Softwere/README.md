@@ -168,9 +168,6 @@ void callback(char* topic,byte* payload,unsigned int length) {
   Serial.println(pedal);
 }
 
-// ======================================
-// CONECTAR AO WIFI
-// ======================================
 
 void conectarWiFi() {
 
@@ -190,9 +187,6 @@ void conectarWiFi() {
   Serial.println(WiFi.localIP());
 }
 
-// ======================================
-// CONECTAR AO MQTT
-// ======================================
 
 void conectarMQTT() {
 
@@ -221,10 +215,6 @@ void conectarMQTT() {
     }
   }
 }
-
-// ======================================
-// SETUP
-// ======================================
 
 void setup() {
 
