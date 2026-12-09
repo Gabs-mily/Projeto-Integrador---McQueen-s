@@ -121,6 +121,13 @@ void callback(char* topic,byte* payload,unsigned int length) {
   }
 
   int id = doc["id"] | 0;
+  // id verificar
+ if (id != ID_EQUIPE) {
+
+    Serial.println("Mensagem de outra equipe ignorada");
+
+    return;
+  }
 
   float novoVolante = doc["volante"] | 0.0;
   float novoPedal = doc["acelerador"] | 0.0;
