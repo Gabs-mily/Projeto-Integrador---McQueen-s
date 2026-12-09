@@ -416,4 +416,65 @@ Descrever qual subsistema ou conjunto de subsistemas será demonstrado na bancad
 - Conectar ao volante
 
 
+## Semana 11 — 25/11/2026 a 01/12/2026
+
+## Planejado
+- Melhorar o código para o funcionamento do carro
+- Realizar teste no volante
+- Finalizar esquema elétrico
+- Comparar andamento com o cronograma
+
+## Concluído
+- Realizar teste no volante
+- Finalizar esquema elétrico
+- Comparar andamento com o cronograma
+
+## Não concluído 
+- Melhorar o código para o funcionamento do carro (ainda em melhoramento)
+
+## Problemas e impedimentos da semana
+- Carro ainda dando tranco
+
+## Decisão técnica da semana 
+- Modelagem da carcaça e rodas do carrinho 
+
+## Testes realizados
+
+| Teste  | Resultado |
+|  |  |
+
+## Próximas ações
+- Continuar testes pelo volante
+- Seguir modificando o código
+
+
+## Semana 12 — 02/12/2026 a 08/12/2026
+
+## Planejado
+- Melhorar o código para o funcionamento do carro
+- Realizar testes no volante
+
+## Concluído
+- Realizar testes no volante
+- Código segue sendo melhorado
+
+## Não concluído 
+- 
+## Problemas e impedimentos da semana
+- volante oscilando entre valores que afeta diretamente no movimento das rodas dianteiras
+
+## Decisão técnica da semana 
+- Usar outra função que controle os valores do volante 
+- Trocar chssi 
+- Trocar bateria por pilhas 
+- Receber nova carcaça e fazer todas mudanças possíveis no chassi
+
+## Testes realizados
+
+| Teste  | Resultado |
+| Volante quanto a oscilação | carrinho não responde |
+
+## Próximas ações
+- Continuar testes pelo volante
+- Seguir modificando o código
 Exibindo PROGRESSO_exemplo.md…
