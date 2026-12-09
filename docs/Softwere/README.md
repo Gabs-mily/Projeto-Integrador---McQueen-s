@@ -4,10 +4,10 @@
 #include <ArduinoJson.h>
 
 
-const char* ssid = "LITEC";
-const char* password = "liteclitec";
+const char* ssid = "projetoIntegrador";
+const char* password = "integrador";
 
-const char* mqtt_server = "192.168.168.101";
+const char* mqtt_server = "192.168.0.101";
 const int mqtt_port = 1883;
 
 const char* mqtt_topic = "dados_volante";
@@ -17,12 +17,9 @@ const int ID_EQUIPE = 3;
 WiFiClient espClient;
 PubSubClient client(espClient);
 
-
 const int IN3 = 32;
 const int IN4 = 12;
 const int ENB = 13;
-
-
 
 Servo Smotor;
 
@@ -32,6 +29,9 @@ const int ANGULO_CENTRO = 90;
 const int ANGULO_MIN = 45;
 const int ANGULO_MAX = 135;
 
+const int passos_volante = 5;
+const float intervalo_volante = 1.0 / passos_volante;
+const float graus =9.0;
 
 const int PWM_MIN = 150;
 const int PWM_MAX = 255;
@@ -47,40 +47,24 @@ const unsigned long TEMPO_SEGURANCA = 700;
 
 
 void parar() {
-
-  digitalWrite(IN1, LOW);
-  digitalWrite(IN2, LOW);
-
   digitalWrite(IN3, LOW);
   digitalWrite(IN4, LOW);
 
-  ledcWrite(ENA, 0);
   ledcWrite(ENB, 0);
-
   VELOCIDADE = 0;
 }
 
 void frente() {
-
-  digitalWrite(IN1, HIGH);
-  digitalWrite(IN2, LOW);
-
   digitalWrite(IN3, HIGH);
   digitalWrite(IN4, LOW);
 
-  ledcWrite(ENA, VELOCIDADE);
   ledcWrite(ENB, VELOCIDADE);
 }
 
 void re() {
-
-  digitalWrite(IN1, LOW);
-  digitalWrite(IN2, HIGH);
-
   digitalWrite(IN3, LOW);
   digitalWrite(IN4, HIGH);
 
-  ledcWrite(ENA, VELOCIDADE);
   ledcWrite(ENB, VELOCIDADE);
 }
 
@@ -93,7 +77,6 @@ void controlarPedal(float valor) {
     parar();
     return;
   }
-
 
   float intensidade = abs(valor);
 
@@ -114,22 +97,17 @@ void controlarPedal(float valor) {
   }
 }
 
-
 void controlarVolante(float valor) {
 
   valor = constrain(valor, -1.0, 1.0);
 
-  int angulo = map(
-    (int)(valor * 100),
-    -100,
-    100,
-    ANGULO_MIN,
-    ANGULO_MAX
-  );
+  int passo = round(valor* passos_volante);
+  int angulo = ANGULO_CENTRO + ( passo*graus);
+
+  angulo = constrain( angulo, ANGULO_MIN, ANGULO_MAX);
 
   Smotor.write(angulo);
 }
-
 
 void callback(char* topic,byte* payload,unsigned int length) {
   StaticJsonDocument<128> doc;
@@ -168,7 +146,6 @@ void callback(char* topic,byte* payload,unsigned int length) {
   Serial.println(pedal);
 }
 
-
 void conectarWiFi() {
 
   WiFi.begin(ssid, password);
@@ -186,7 +163,6 @@ void conectarWiFi() {
   Serial.print("IP do carrinho: ");
   Serial.println(WiFi.localIP());
 }
-
 
 void conectarMQTT() {
 
