@@ -12,7 +12,7 @@ const int mqtt_port = 1883;
 
 const char* mqtt_topic = "dados_volante";
 
-const int ID_EQUIPE = 3;
+const int ID_EQUIPE =3;
 
 WiFiClient espClient;
 PubSubClient client(espClient);
@@ -49,6 +49,7 @@ const unsigned long TEMPO_SEGURANCA = 700;
 void parar() {
   digitalWrite(IN3, LOW);
   digitalWrite(IN4, LOW);
+  
 
   ledcWrite(ENB, 0);
   VELOCIDADE = 0;
@@ -120,9 +121,12 @@ void callback(char* topic,byte* payload,unsigned int length) {
     return;
   }
 
-  int id = doc["id"] | 0;
+  int id = doc["car_id"] | 0;
   // id verificar
+
+  Serial.println(id);
  if (id != ID_EQUIPE) {
+
 
     Serial.println("Mensagem de outra equipe ignorada");
 
@@ -261,8 +265,6 @@ void loop() {
   // PROTECAO DE COMUNICACAO
 
   if (millis() - ultimoComando > TEMPO_SEGURANCA) {
-
-    parar();
 
     volante = 0;
     pedal = 0;
