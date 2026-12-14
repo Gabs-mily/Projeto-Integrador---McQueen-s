@@ -12,7 +12,7 @@ const int mqtt_port = 1883;
 
 const char* mqtt_topic = "dados_volante";
 
-const int ID_EQUIPE =3;
+const int ID_EQUIPE = 3;
 
 WiFiClient espClient;
 PubSubClient client(espClient);
@@ -31,7 +31,7 @@ const int ANGULO_MAX = 135;
 
 const int passos_volante = 5;
 const float intervalo_volante = 1.0 / passos_volante;
-const float graus =9.0;
+const float graus = 9.0;
 
 const int PWM_MIN = 150;
 const int PWM_MAX = 255;
@@ -49,7 +49,7 @@ const unsigned long TEMPO_SEGURANCA = 700;
 void parar() {
   digitalWrite(IN3, LOW);
   digitalWrite(IN4, LOW);
-  
+
 
   ledcWrite(ENB, 0);
   VELOCIDADE = 0;
@@ -73,7 +73,7 @@ void controlarPedal(float valor) {
 
   valor = constrain(valor, -1.0, 1.0);
 
-  
+
   if (abs(valor) < 0.02) {
     parar();
     return;
@@ -86,14 +86,12 @@ void controlarPedal(float valor) {
     0,
     100,
     PWM_MIN,
-    PWM_MAX
-  );
+    PWM_MAX);
 
 
   if (valor > 0) {
     frente();
-  }
-  else {
+  } else {
     re();
   }
 }
@@ -102,15 +100,39 @@ void controlarVolante(float valor) {
 
   valor = constrain(valor, -1.0, 1.0);
 
-  int passo = round(valor* passos_volante);
+  if (valor <= -0.8) {
+    Smotor.write(45);
+  } else if(valor <= -0.6){
+    Smotor.write(54);
+  } else if(valor <= -0.4){
+    Smotor.write(63);
+  } else if(valor <= -0.2){
+    Smotor.write(72);
+  } else if(valor < -0.2){
+    Smotor.write(81);
+  } else if(valor < 0.2){
+    Smotor.write(90);
+  } else if(valor <= 0.2){
+    Smotor.write(99);
+  } else if(valor <= 0.4){
+    Smotor.write(108);
+  } else if(valor <= 0.6){
+    Smotor.write(117);
+  } else if(valor <= 0.8){
+    Smotor.write(126);
+  } else {
+    Smotor.write(135);
+  }
+
+  /* int passo = round(valor* passos_volante);
   int angulo = ANGULO_CENTRO + ( passo*graus);
 
   angulo = constrain( angulo, ANGULO_MIN, ANGULO_MAX);
 
-  Smotor.write(angulo);
+  Smotor.write(angulo);*/
 }
 
-void callback(char* topic,byte* payload,unsigned int length) {
+void callback(char* topic, byte* payload, unsigned int length) {
   StaticJsonDocument<128> doc;
 
   DeserializationError erro =
@@ -125,7 +147,7 @@ void callback(char* topic,byte* payload,unsigned int length) {
   // id verificar
 
   Serial.println(id);
- if (id != ID_EQUIPE) {
+  if (id != ID_EQUIPE) {
 
 
     Serial.println("Mensagem de outra equipe ignorada");
@@ -192,8 +214,7 @@ void conectarMQTT() {
       Serial.println("Inscrito no topico:");
       Serial.println(mqtt_topic);
 
-    }
-    else {
+    } else {
 
       Serial.print("Falha. Codigo: ");
       Serial.println(client.state());
@@ -237,7 +258,6 @@ void setup() {
   ultimoComando = millis();
 
   Serial.println("CARRINHO PRONTO!");
-
 }
 
 void loop() {
