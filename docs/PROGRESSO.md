@@ -477,4 +477,53 @@ Descrever qual subsistema ou conjunto de subsistemas será demonstrado na bancad
 ## Próximas ações
 - Continuar testes pelo volante
 - Seguir modificando o código
-Exibindo PROGRESSO_exemplo.md…
+
+
+## Semana 13 — 09/12/2026 a 15/12/2026
+
+## Planejado
+- Melhorar o código para o funcionamento do carro
+- Realizar testes no volante, como nas semanas anteriores
+- utilizar cronômetro e otimizar o tempo
+
+## Concluído
+- Melhorar o código para o funcionamento do carro
+
+## Não concluído 
+-
+
+## Problemas e impedimentos da semana
+- 
+
+## Decisão técnica da semana 
+- 
+
+## Testes realizados
+
+| Teste  | Resultado |
+|  | |
+
+## Próximas ações
+-
+
+## Semana 14 — 16/12/2026 a 18/12/2026
+
+## Planejado
+- 
+## Concluído
+- 
+## Não concluído 
+- 
+## Problemas e impedimentos da semana
+-
+
+## Decisão técnica da semana 
+- 
+
+## Testes realizados
+
+| Teste  | Resultado |
+|  |  |
+
+## Próximas ações
+- 
