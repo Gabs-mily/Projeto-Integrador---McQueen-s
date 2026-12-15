@@ -485,6 +485,7 @@ Descrever qual subsistema ou conjunto de subsistemas será demonstrado na bancad
 - Melhorar o código para o funcionamento do carro
 - Realizar testes no volante, como nas semanas anteriores
 - utilizar cronômetro e otimizar o tempo
+- Melhorar carrinho em seus aspetos eletrônicos
 
 ## Concluído
 - Melhorar o código para o funcionamento do carro
@@ -493,10 +494,11 @@ Descrever qual subsistema ou conjunto de subsistemas será demonstrado na bancad
 -
 
 ## Problemas e impedimentos da semana
-- 
+- Problema de tremedeira não solucionado (suspeitamos que seja o servo ou a programação)
+- Plaquinhas de sustentação do servo instáveis
 
 ## Decisão técnica da semana 
-- 
+- Dividir o grupo em dois a fim de encontrar soluções o mais rápido possível em relação a tremedeira e instabilidade 
 
 ## Testes realizados
 
@@ -504,16 +506,20 @@ Descrever qual subsistema ou conjunto de subsistemas será demonstrado na bancad
 |  | |
 
 ## Próximas ações
--
+- Testes no volante cronometrados
 
 ## Semana 14 — 16/12/2026 a 18/12/2026
 
 ## Planejado
-- 
+- Realizar testes no volante com cronômetro
+- Utilizar câmera embarcada através do próprio celular
+ 
 ## Concluído
-- 
+-
+
 ## Não concluído 
-- 
+-
+
 ## Problemas e impedimentos da semana
 -
 
