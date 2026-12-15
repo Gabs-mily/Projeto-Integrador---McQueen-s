@@ -23,15 +23,15 @@ const int ENB = 13;
 
 Servo Smotor;
 
-const int SERVO_PIN = 14;
+const int SERVO_PIN = 25;
 
-const int ANGULO_CENTRO = 90;
-const int ANGULO_MIN = 45;
-const int ANGULO_MAX = 135;
+const int ANGULO_CENTRO = 85;
+const int ANGULO_MIN = 70;
+const int ANGULO_MAX = 100;
 
-const int passos_volante = 5;
+const int passos_volante = 3;
 const float intervalo_volante = 1.0 / passos_volante;
-const float graus = 9.0;
+const float graus = 5.0;
 
 const int PWM_MIN = 150;
 const int PWM_MAX = 255;
@@ -100,36 +100,19 @@ void controlarVolante(float valor) {
 
   valor = constrain(valor, -1.0, 1.0);
 
-  if (valor <= -0.8) {
-    Smotor.write(45);
-  } else if(valor <= -0.6){
-    Smotor.write(54);
-  } else if(valor <= -0.4){
-    Smotor.write(63);
-  } else if(valor <= -0.2){
-    Smotor.write(72);
-  } else if(valor < -0.2){
-    Smotor.write(81);
-  } else if(valor < 0.2){
-    Smotor.write(90);
-  } else if(valor <= 0.2){
-    Smotor.write(99);
-  } else if(valor <= 0.4){
-    Smotor.write(108);
-  } else if(valor <= 0.6){
-    Smotor.write(117);
-  } else if(valor <= 0.8){
-    Smotor.write(126);
-  } else {
-    Smotor.write(135);
-  }
 
-  /* int passo = round(valor* passos_volante);
+  int passo = round(valor* passos_volante);
   int angulo = ANGULO_CENTRO + ( passo*graus);
 
   angulo = constrain( angulo, ANGULO_MIN, ANGULO_MAX);
 
-  Smotor.write(angulo);*/
+  Smotor.write(angulo);
+
+  Serial.print("Volante: ");
+  Serial.print(valor);
+
+  Serial.print(" | Angulo: ");
+  Serial.println(angulo);
 }
 
 void callback(char* topic, byte* payload, unsigned int length) {
@@ -234,9 +217,7 @@ void setup() {
   ledcAttach(ENB, 1000, 8);
 
   // SERVO
-
-  Smotor.setPeriodHertz(50);
-  Smotor.attach(SERVO_PIN, 500, 2400);
+  Smotor.attach(SERVO_PIN);
 
   Smotor.write(ANGULO_CENTRO);
 
