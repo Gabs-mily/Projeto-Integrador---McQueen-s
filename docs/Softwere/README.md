@@ -12,7 +12,7 @@ const int mqtt_port = 1883;
 
 const char* mqtt_topic = "dados_volante";
 
-const int ID_EQUIPE = 9;
+const int ID_EQUIPE = 3;
 
 WiFiClient espClient;
 PubSubClient client(espClient);
@@ -23,7 +23,7 @@ const int ENB = 32;
 
 Servo Smotor;
 
-const int SERVO_PIN = 25;
+const int SERVO_PIN = 14;
 
 const int ANGULO_CENTRO = 85;
 const int ANGULO_MIN = 70;
@@ -51,7 +51,7 @@ void parar() {
   digitalWrite(IN4, LOW);
 
 
-  ledcWrite(ENB, 0);
+  analogWrite(ENB, 0);
   VELOCIDADE = 0;
 }
 
@@ -59,14 +59,14 @@ void frente() {
   digitalWrite(IN3, HIGH);
   digitalWrite(IN4, LOW);
 
-  ledcWrite(ENB, VELOCIDADE);
+  //analogWrite(ENB, VELOCIDADE);
 }
 
 void re() {
   digitalWrite(IN3, LOW);
   digitalWrite(IN4, HIGH);
 
-  ledcWrite(ENB, VELOCIDADE);
+  //analogWrite(ENB, VELOCIDADE);
 }
 
 void controlarPedal(float valor) {
@@ -88,6 +88,7 @@ void controlarPedal(float valor) {
     PWM_MIN,
     PWM_MAX);
  Serial.println(VELOCIDADE);
+ analogWrite(ENB, VELOCIDADE);
   if (valor > 0) {
       Serial.println("COMANDO: FRENTE");
     frente();
@@ -99,45 +100,8 @@ void controlarPedal(float valor) {
 
 void controlarVolante(float valor) {
 
-  int angul;
 
-  if (valor <= -0.85) {
-    angul = 70;
-      Smotor.write(70);
-  }
-  else if (valor <= -0.50) {
-    angul = 75;
-      Smotor.write(75);
-  }
-  else if (valor <= -0.15) {
-    angul = 80;
-      Smotor.write(80);
-  }
-  else if (valor < 0.15) {
-    angul = 85;
-      Smotor.write(85);
-  }
-  else if (valor < 0.50) {
-    angul = 90;
-      Smotor.write(90);
-  }
-  else if (valor < 0.85) {
-    angul = 95;
-      Smotor.write(95);
-  }
-  else {
-    angul = 100;
-      Smotor.write(100);
-  }
-
-  Serial.print("Volante: ");
-  Serial.print(valor);
-  Serial.print(" | Angulo: ");
-  Serial.println(angul);
-
-
- /* valor = constrain(valor, -1.0, 1.0);
-
+ //  valor = constrain(valor, -1.0, 1.0);
 
   int passo = round(valor* passos_volante);
   int angulo = ANGULO_CENTRO + ( passo*graus);
@@ -146,12 +110,11 @@ void controlarVolante(float valor) {
 
   Smotor.write(angulo);
 
-
   Serial.print("Volante: ");
   Serial.print(valor);
 
   Serial.print(" | Angulo: ");
-  Serial.println(angulo); */
+  Serial.println(angulo);
 }
 
 void callback(char* topic, byte* payload, unsigned int length) {
@@ -170,7 +133,6 @@ void callback(char* topic, byte* payload, unsigned int length) {
 
   Serial.println(id);
   if (id != ID_EQUIPE) {
-
 
     Serial.println("Mensagem de outra equipe ignorada");
 
@@ -194,7 +156,7 @@ void callback(char* topic, byte* payload, unsigned int length) {
 
   // MONITOR SERIAL
 
-  Serial.print("Volante: ");
+ Serial.print("Volante: ");
   Serial.print(volante);
 
   Serial.print(" | Pedal: ");
@@ -253,14 +215,12 @@ void setup() {
   pinMode(IN3, OUTPUT);
   pinMode(IN4, OUTPUT);
 
-  ledcAttach(ENB, 1000, 8);
+  //ledcAttach(ENB, 1000, 8);
 
   // SERVO
-Smotor.setPeriodHertz(50);
+  Smotor.attach(SERVO_PIN);
 
-Smotor.attach(SERVO_PIN, 500, 2400);
-
-Smotor.write(ANGULO_CENTRO);
+  Smotor.write(ANGULO_CENTRO);
 
   // PARADA INICIAL
 
@@ -268,7 +228,9 @@ Smotor.write(ANGULO_CENTRO);
 
   // WIFI
 
-  conectarWiFi();
+ 
+ conectarWiFi();
+
 
   // MQTT
 
@@ -276,14 +238,15 @@ Smotor.write(ANGULO_CENTRO);
   client.setCallback(callback);
 
   conectarMQTT();
+  
 
-  ultimoComando = millis();
+ // ultimoComando = millis();
 
   Serial.println("CARRINHO PRONTO!");
 }
 
 void loop() {
-
+ 
   // VERIFICA WIFI
 
   if (WiFi.status() != WL_CONNECTED) {
@@ -303,6 +266,5 @@ void loop() {
   }
 
   client.loop();
-
 
 }
