@@ -513,6 +513,8 @@ Descrever qual subsistema ou conjunto de subsistemas será demonstrado na bancad
 ## Planejado
 - Realizar testes no volante com cronômetro
 - Utilizar câmera embarcada através do próprio celular
+- Identificar problema na comunicação
+- Definir estrutura final
  
 ## Concluído
 -
