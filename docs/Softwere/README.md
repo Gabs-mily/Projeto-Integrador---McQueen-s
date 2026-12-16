@@ -12,14 +12,14 @@ const int mqtt_port = 1883;
 
 const char* mqtt_topic = "dados_volante";
 
-const int ID_EQUIPE = 3;
+const int ID_EQUIPE = 9;
 
 WiFiClient espClient;
 PubSubClient client(espClient);
 
-const int IN3 = 32;
+const int IN3 = 13;
 const int IN4 = 12;
-const int ENB = 13;
+const int ENB = 32;
 
 Servo Smotor;
 
@@ -87,18 +87,56 @@ void controlarPedal(float valor) {
     100,
     PWM_MIN,
     PWM_MAX);
-
-
+ Serial.println(VELOCIDADE);
   if (valor > 0) {
+      Serial.println("COMANDO: FRENTE");
     frente();
   } else {
+      Serial.println("COMANDO: RE");
     re();
   }
 }
 
 void controlarVolante(float valor) {
 
-  valor = constrain(valor, -1.0, 1.0);
+  int angul;
+
+  if (valor <= -0.85) {
+    angul = 70;
+      Smotor.write(70);
+  }
+  else if (valor <= -0.50) {
+    angul = 75;
+      Smotor.write(75);
+  }
+  else if (valor <= -0.15) {
+    angul = 80;
+      Smotor.write(80);
+  }
+  else if (valor < 0.15) {
+    angul = 85;
+      Smotor.write(85);
+  }
+  else if (valor < 0.50) {
+    angul = 90;
+      Smotor.write(90);
+  }
+  else if (valor < 0.85) {
+    angul = 95;
+      Smotor.write(95);
+  }
+  else {
+    angul = 100;
+      Smotor.write(100);
+  }
+
+  Serial.print("Volante: ");
+  Serial.print(valor);
+  Serial.print(" | Angulo: ");
+  Serial.println(angul);
+
+
+ /* valor = constrain(valor, -1.0, 1.0);
 
 
   int passo = round(valor* passos_volante);
@@ -108,11 +146,12 @@ void controlarVolante(float valor) {
 
   Smotor.write(angulo);
 
+
   Serial.print("Volante: ");
   Serial.print(valor);
 
   Serial.print(" | Angulo: ");
-  Serial.println(angulo);
+  Serial.println(angulo); */
 }
 
 void callback(char* topic, byte* payload, unsigned int length) {
@@ -217,9 +256,11 @@ void setup() {
   ledcAttach(ENB, 1000, 8);
 
   // SERVO
-  Smotor.attach(SERVO_PIN);
+Smotor.setPeriodHertz(50);
 
-  Smotor.write(ANGULO_CENTRO);
+Smotor.attach(SERVO_PIN, 500, 2400);
+
+Smotor.write(ANGULO_CENTRO);
 
   // PARADA INICIAL
 
@@ -263,13 +304,5 @@ void loop() {
 
   client.loop();
 
-  // PROTECAO DE COMUNICACAO
 
-  if (millis() - ultimoComando > TEMPO_SEGURANCA) {
-
-    volante = 0;
-    pedal = 0;
-
-    Smotor.write(ANGULO_CENTRO);
-  }
 }
