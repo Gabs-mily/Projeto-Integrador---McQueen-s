@@ -123,10 +123,11 @@ docs/
 ### Documentos disponíveis
 
 - Arquitetura geral: ____________________
-- Diagrama elétrico: ____________________
-- Documentação do software: ____________________
-- Lista de materiais: ____________________
-- Registros do que foi testado: ____________________
+- Diagrama elétrico: [Uploading PROJETO ELETRICO MCQUEEN.epro2…]()
+- Documentação do software:[Uploading CODIGO.INO.ino…]()
+- Lista de materiais: [LISTA DE MATERIAS PROJETO INTEGRADOR.pdf](https://github.com/user-attachments/files/36549006/LISTA.DE.MATERIAS.PROJETO.INTEGRADOR.pdf)
+- Registros do que foi testado: [Progresso Mecânico - PI.pdf](https://github.com/user-attachments/files/36549014/Progresso.Mecanico.-.PI.pdf)
+
 
 ---
 
