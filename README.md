@@ -111,17 +111,15 @@ Organizar a documentação técnica, preferencialmente, nas seguintes pastas:
 
 ```text
 docs/
-├── arquitetura/
-├── mecanica/
-├── eletronica/
-├── software/
-└── testes/
+├── Mecanica/
+├── Eletrônica/
+├── Software/
+└── Projetista/
 ```
 
 ### Documentos disponíveis
 
 - Arquitetura geral: ____________________
-- Projeto mecânico: ____________________
 - Diagrama elétrico: ____________________
 - Documentação do software: ____________________
 - Lista de materiais: ____________________
@@ -135,8 +133,12 @@ docs/
 |---|---:|---|---|
 | ESP32 | 1 | Kit da organização | Disponível |
 | Motor DC | 2 | Kit da organização | Disponível |
-| Driver de motor | 1 | Kit da organização | Disponível |
-| ____________________ | ___ | Equipe / organização | ____________________ |
+| Driver de motor  | 1 | Kit da organização | Disponível |
+| Chassi | 1 | Equipe | disponível |
+| Rodas | 4 | Kit da organização | Disponível |
+| Servo Motor | 1 | Organização | Disponível |
+| Baterias | 3 | Organização | Disponível |
+| Regulador de tensão | 1 | Organização | Disponível |
 
 ---
 
