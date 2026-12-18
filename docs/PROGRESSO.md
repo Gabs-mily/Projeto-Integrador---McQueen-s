@@ -528,10 +528,14 @@ Descrever qual subsistema ou conjunto de subsistemas será demonstrado na bancad
 
 ## Problemas e impedimentos da semana
 - Problemas na estrutura do código e funções possivelmente erradas
-- Pilhas com corrente 
+- Pilhas com corrente insuficiente
+- Instabilidade na estrutura do servo motor
+- Fixação da câmera no chassi
 
 ## Decisão técnica da semana 
-- 
+- Usar língua de sapo para prender o celular
+- Cortar placas de madeira para o suporte do servo
+- Não desistir
 
 ## Testes realizados
 
