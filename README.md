@@ -122,7 +122,7 @@ docs/
 
 ### Documentos disponíveis
 
-- Arquitetura geral: ____________________
+- Arquitetura geral: [ARQUITETURA GERAL - PROJETO INTEGRADOR.pdf](https://github.com/user-attachments/files/36550102/ARQUITETURA.GERAL.-.PROJETO.INTEGRADOR.pdf)
 - Diagrama elétrico: [Uploading PROJETO ELETRICO MCQUEEN.epro2…]()
 - Documentação do software:[Uploading CODIGO.INO.ino…]()
 - Lista de materiais: [LISTA DE MATERIAS PROJETO INTEGRADOR.pdf](https://github.com/user-attachments/files/36549006/LISTA.DE.MATERIAS.PROJETO.INTEGRADOR.pdf)
