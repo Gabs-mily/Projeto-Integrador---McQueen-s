@@ -156,7 +156,7 @@ docs/
 - Frequência nominal: 60 Hz
   
 - sequencia: 123,
-- volante: 0,
+- volante: -,
 - aceleracao: 0,
 - habilitado: true
 
