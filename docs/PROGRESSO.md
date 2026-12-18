@@ -517,13 +517,18 @@ Descrever qual subsistema ou conjunto de subsistemas será demonstrado na bancad
 - Definir estrutura final
  
 ## Concluído
--
+- Realizar testes no volante com cronômetro
+- Utilizar câmera embarcada através do próprio celular
+- Identificar problema na comunicação
+- Definir estrutura final
+
 
 ## Não concluído 
--
+- 
 
 ## Problemas e impedimentos da semana
--
+- Problemas na estrutura do código e funções possivelmente erradas
+- Pilhas com corrente 
 
 ## Decisão técnica da semana 
 - 
