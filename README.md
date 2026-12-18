@@ -102,6 +102,7 @@ O planejamento semanal da equipe está disponível em:
 O registro semanal de atividades está disponível em:
 
 [`PROGRESSO.md`](PROGRESSO.md)
+[PROGRESSO.md](https://github.com/user-attachments/files/36548707/PROGRESSO.md)
 
 ---
 
