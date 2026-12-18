@@ -29,17 +29,15 @@ Desenvolver um veículo terrestre em pequena escala para participação na Compe
 ## 2. Conceito da solução
 
 - Arquitetura de tração: diferencial com dois motores;
-- Direção: Horizontal (paralela ao chão);
-- Controlador principal: página de WEB com controle;
+- Direção: Servo Motor;
+- Controlador principal: Volante físico;
 - Driver de motores: ponte H;
-- Câmera embarcada: ?;
-- Estratégia de alimentação: Baterias de Íon-lítio Cilíndrica - 7.4V;
+- Câmera embarcada: Celular com IP Webcam;
+- Estratégia de alimentação: Baterias de Íon-lítio Cilíndrica - 3 x 3,7V;
 
 ---
 
 ## 3. Arquitetura geral
-
-Inserir aqui um diagrama da arquitetura do sistema ou um link para o arquivo correspondente em `docs/arquitetura/`.
 
 
 ```text
@@ -50,9 +48,8 @@ Inserir aqui um diagrama da arquitetura do sistema ou um link para o arquivo cor
       ESP32
         |
         -----------------------+--> controle dos motores
-
-        +--> sensores
-        +--> atuadores
+        |
+        +--> Servo Motor
         |
         +--> MQTT --> telemetria
 
@@ -62,10 +59,10 @@ Celular embarcado --> transmissão de vídeo
 ### Subsistemas
 
 - **Mecânica:** composta por um chassi de acrílico, duas rodas motrizes e dois motores elétricos, responsáveis pela estrutura física e pela movimentação do protótipo.
-- **Eletrônica:** constituída por um ESP32, uma ponte H, um regulador de tensão, um protoboard e conexões por jumpers. Esse conjunto realiza o processamento dos sinais e o acionamento dos motores, permitindo controlar a direção e a velocidade do carrinho.
+- **Eletrônica:** constituída por um ESP32, uma ponte H, um regulador de tensão, uma protoboard e conexões por jumpers. Esse conjunto realiza o processamento dos sinais e o acionamento dos motores, permitindo controlar a direção e a velocidade do carrinho.
 - **Software:** desenvolvido na Arduino IDE, responsável pela programação do ESP32 e pela execução dos comandos de controle e movimentação do protótipo.
-- **Comunicação:** responsável pela transmissão dos comandos entre a interface de controle (volante) e o ESP32, permitindo o controle remoto do carrinho.
-- **Alimentação:** composta por um conjunto de pilhas responsáveis pelo fornecimento de energia elétrica ao sistema, com auxílio do regulador de tensão para adequar a alimentação dos componentes.
+- **Comunicação:** responsável pela transmissão dos comandos entre a interface de controle (volante) e o ESP32, permitindo o controle remoto do carrinho (Protocolo MQTT)
+- **Alimentação:** composta por um conjunto de baterias responsáveis pelo fornecimento de energia elétrica ao sistema, com auxílio do regulador de tensão para adequar a alimentação dos componentes.
 
 ---
 
@@ -83,7 +80,7 @@ Atualizar esta seção ao longo do projeto.
 - [X] Integração mecânica
 - [X] Integração eletroeletrônica
 - [X] Teste do veículo em movimento
-- [ ] Integração da câmera
+- [X] Integração da câmera
 - [ ] Outros: ____________________
 
 ### Em desenvolvimento
