@@ -184,5 +184,4 @@ Registrar os testes relevantes do projeto. Para registros mais detalhados, utili
 ---
 
 ## 10. Observações
-
-Registrar aqui informações importantes que não se encaixem nas demais seções.
+Já nos últimos preparativos, ficamos bastante em dúvida e apreensivos se o carrinho de fato daria certo e estaria preparado para a competição. Nesse caso, começamos a desenvolver um outro carrinho com componentes restantes do material que também foram pegos na Colab, porém, com muito esforço, conseguimos finalizar o carrinho e encontrar o problema. Sabendo exatamente o que fazer e em quais pontos fornecer melhorias (que por sinal era no código), conseguimos finalmente fazer a conexão no volante e iniciar os primeiros testes cronometrados. 
