@@ -98,6 +98,8 @@ Atualizar esta seção ao longo do projeto.
 O planejamento semanal da equipe está disponível em:
 
 [`PLANEJAMENTO.md`](PLANEJAMENTO.md)
+[Progresso Mecânico - PI.pdf](https://github.com/user-attachments/files/36548754/Progresso.Mecanico.-.PI.pdf)
+
 
 O registro semanal de atividades está disponível em:
 
