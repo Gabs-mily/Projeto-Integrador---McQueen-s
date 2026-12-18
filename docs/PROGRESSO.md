@@ -540,7 +540,8 @@ Descrever qual subsistema ou conjunto de subsistemas será demonstrado na bancad
 ## Testes realizados
 
 | Teste  | Resultado |
-|  |  |
+| Teste individual das partes componentes do código  |  Código respondendo no carrinho |
+
 
 ## Próximas ações
-- 
+- Corrida final
