@@ -126,7 +126,7 @@ docs/
 - Diagrama elétrico: ____________________
 - Documentação do software: ____________________
 - Lista de materiais: ____________________
-- Registros de testes: ____________________
+- Registros do que foi testado: ____________________
 
 ---
 
